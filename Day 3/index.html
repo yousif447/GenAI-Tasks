@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT Clone – Modern UI</title>
+  <style>
+    :root {
+      --primary: #10a37f;
+      --secondary: #7c3aed;
+      --bg-dark: #0f172a;
+      --bg-panel: rgba(30, 41, 59, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 30% 10%, #1e293b, #0f172a);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      height: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: 0.3s ease;
+    }
+
+    .sidebar:hover {
+      background: rgba(40, 51, 74, 0.85);
+    }
+
+    .new-chat {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 0 10px rgba(16, 163, 127, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .new-chat:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Chat area */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .chat-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Message Bubbles */
+    .message {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: white;
+      box-shadow: 0 0 10px rgba(16, 163, 127, 0.4);
+    }
+
+    .user-avatar {
+      background: var(--secondary);
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+    }
+
+    .message-content {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 70%;
+      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+    }
+
+    .message-content:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Input */
+    .input-container {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .message-input {
+      flex: 1;
+      background: rgba(51, 65, 85, 0.8);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 16px;
+      resize: none;
+      min-height: 50px;
+      max-height: 200px;
+      transition: 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .message-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(16, 163, 127, 0.4);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.8rem 1.4rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .send-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .message-content {
+        max-width: 85%;
+      }
+
+      .chat-box {
+        padding: 1.5rem;
+      }
+
+      .input-container {
+        padding: 1rem;
+      }
+    }
+    /* Add inside your existing <style> tag */
+.chat-button {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.chat-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.chat-preview {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.chat-time {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <button class="new-chat">+ New Chat</button>
+    </aside>
+
+    <main class="chat-container">
+      <div class="chat-box">
+        <div class="message">
+          <div class="avatar">AI</div>
+          <div class="message-content">Hello there 👋 How can I assist you today?</div>
+        </div>
+
+        <div class="message">
+          <div class="avatar user-avatar">U</div>
+          <div class="message-content">Can you explain how machine learning works?</div>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <textarea class="message-input" placeholder="Type your message..."></textarea>
+        <button class="send-btn">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
